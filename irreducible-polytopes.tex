@@ -3,7 +3,7 @@
 \usepackage{lmodern,microtype,amsmath,amssymb,amsthm,geometry,booktabs}
 \usepackage{xcolor,fancyhdr,titlesec,enumitem}
 \usepackage{hyperref}
-\geometry{left=1.05in,right=1.05in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=19pt,footskip=30pt}
+\geometry{left=.95in,right=.95in,top=.96in,bottom=.92in,headheight=15pt,headsep=19pt,footskip=30pt}
 \definecolor{ink}{HTML}{123E50}
 \definecolor{rust}{HTML}{994123}
 \definecolor{slate}{HTML}{435E6C}
@@ -104,7 +104,6 @@ The first two are positive and the last vanishes only at $n=11$, impossible sinc
 
 It follows that each isometry acts by an automorphism of the Johnson graph $J(n,4)$ on four-sets meeting in three points. Its automorphism group is $\Sym_n$ by \cite{RD}. We recall the argument. In $J(n,k)$, $2\le k\le4$, adjacent sets are $U\cup\{i\}$ and $U\cup\{j\}$ with $|U|=k-1$. Any common neighbor either contains $U$ or lies in $U\cup\{i,j\}$. A member of the first type outside this union cannot be adjacent to one missing an element of $U$. Thus the largest cliques are precisely the stars consisting of all sets containing a fixed $(k-1)$-set, since $n-k+1>k+1$. Two distinct stars intersect exactly when their labels are adjacent in $J(n,k-1)$. The induced action on stars determines the action on vertices, each vertex being determined by the stars containing it. Descending to singletons proves the claim. Since our vertices span $W$, the full isometry group is exactly the induced $\Sym_n$.
 
-\newpage
 \section{Every transitive subgroup acts irreducibly}
 Let $H\le\Sym_n$ be transitive on the four-sets. Its order is divisible by $\binom{p+3}4$, hence by $p$. Cauchy's theorem gives an element of order $p$, necessarily a single $p$-cycle since $n<2p$. Its three fixed points form the unique invariant triple $T_0$.
 
@@ -123,6 +122,8 @@ Consequently the ordered pairs of basis labels in $E$ have just three $H$-orbits
 \]
 Their orthogonal projections commute with $H$ and are linearly independent. Splitting $W$ into two nonzero invariant summands would yield four such projections, a contradiction.
 
+The irreducibility argument above uses no classification of finite simple groups. One can also identify $H$ exactly. Four-transitivity on $\Omega$ implies primitivity, and the $p$-cycle fixes three points. Jordan's prime-cycle theorem \cite[Theorem~1.1]{Jones} gives $\mathfrak A_n\le H$. Hence the only possibilities are $\mathfrak A_n$ and $\Sym_n$, and both act transitively on the four-sets.
+
 \section{A centered ellipsoid through all the vertices}
 Use the four ordered pairs $A=(1,2)$, $B=(3,4)$, $C=(5,6)$, $D=(7,8)$. For distinct pairs $X=(i,j)$ and $Y=(k,l)$ from this list put
 \[
@@ -135,12 +136,13 @@ The row sums of $h_{XY}$ vanish, so $L_{XY}(v_S)=L_{XY}(c_S)=(s_i-s_j)(s_k-s_l)$
 vanishes at every vertex. It takes the value $16$ at $h_{AB}+h_{CD}\in W$. The four vectors occurring in $Q$ are orthogonal with norm two, so $|Q(w)|\le 2\|w\|^2$ by $2|xy|\le x^2+y^2$. Thus $\|w\|^2+Q(w)/4=g(4)$ is a nonspherical centered ellipsoid through the vertices, proving Theorem~\ref{th:main}.
 
 \note
-\begingroup\small
-\begin{thebibliography}{9}
+\begingroup\footnotesize\raggedright
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
 \bibitem{BN} V. N. Berestovski\u{\i} and Yu. G. Nikonorov.
 Perfect and almost perfect homogeneous polytopes.
 \emph{J. Math. Sci.} \textbf{271} (2023), 762--777.
 \doi{10.1007/s10958-023-06765-8}. \arx{2304.12211}.
+\bibitem{Jones} G. A. Jones. Primitive permutation groups containing a cycle. \emph{Bull. Aust. Math. Soc.} \textbf{89} (2014), 159--165. \doi{10.1017/S000497271300049X}. \arx{1209.5169}.
 \bibitem{RD} M. Ramras and E. Donovan. The automorphism group of a Johnson graph.
 \emph{SIAM J. Discrete Math.} \textbf{25} (2011), 267--270. \doi{10.1137/090765596}.
 \end{thebibliography}
