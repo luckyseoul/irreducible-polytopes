@@ -1,0 +1,148 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,geometry,booktabs}
+\usepackage{xcolor,fancyhdr,titlesec,enumitem}
+\usepackage{hyperref}
+\geometry{left=1.05in,right=1.05in,top=1.03in,bottom=1.04in,headheight=15pt,headsep=19pt,footskip=30pt}
+\definecolor{ink}{HTML}{123E50}
+\definecolor{rust}{HTML}{994123}
+\definecolor{slate}{HTML}{435E6C}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Irreducible symmetry and almost perfect polytopes},
+pdfauthor={Nicholas Perry},pdfsubject={Convex geometry and finite group actions}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape\color{ink}Irreducible symmetry and almost perfection}
+\fancyhead[R]{\small\scshape\color{ink}N. Perry}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection.}{.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection.}{.5em}{}
+\titlespacing*{\section}{0pt}{15pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{4pt}
+\newtheoremstyle{paper}{7pt plus 1pt}{6pt plus 1pt}{\itshape}{}{\bfseries\color{ink}}{.}{.5em}{}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sym}{\mathfrak S}
+\newcommand{\note}{\par\medskip\noindent{\small\textit{Preparation.} AI assistance was used for mathematical development, drafting and verification. This is a research draft for independent review.}\par}
+\newcommand{\arx}[1]{\mbox{\href{https://arxiv.org/abs/#1}{arXiv:#1}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1pt}
+\setlist{leftmargin=1.9em,itemsep=3pt,parsep=0pt,topsep=4pt}
+\setlength{\emergencystretch}{1em}
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}Irreducible symmetry and\\[3pt] almost perfect polytopes\par}
+\vspace{9pt}
+{\large Nicholas Perry\par}
+\vspace{3pt}
+{\small Independent researcher, Council Bluffs, Iowa, USA\\
+\href{https://orcid.org/0009-0006-4412-4445}{ORCID 0009-0006-4412-4445}\quad$\cdot$\quad 26 December 2026}
+\end{center}
+\begin{abstract}
+We give a negative answer to Question 2 of Berestovski\u{\i} and Nikonorov. For every prime $p\ge7$, put $n=p+3$. We construct a homogeneous polytope of dimension $n(n-3)/2$ with $\binom n4$ vertices. Every subgroup of its isometry group acting transitively on the vertices acts irreducibly on the ambient real space. Nevertheless, we exhibit a nonspherical centered ellipsoid through the vertices. The first example has dimension $35$ and $210$ vertices.
+\end{abstract}
+
+\section{The question and the construction}
+A full-dimensional Euclidean polytope is \emph{homogeneous} if its isometry group acts transitively on its vertices. Their barycenter is fixed by every isometry and is the center of the circumsphere. The polytope is \emph{almost perfect} if the only quadric through its vertices symmetric about this center is the circumsphere.
+
+Berestovski\u{\i} and Nikonorov \cite[Proposition~5]{BN} show that a reducible vertex-transitive subgroup obstructs almost perfection. Indeed, the squared length of the projection onto a proper nonzero invariant subspace is constant on the vertices, so one can vary the defining form of the sphere. Their Question~2 asks whether this is the only obstruction in dimensions at least three. We give an infinite family of counterexamples.
+
+Fix a prime $p\ge7$ and set $n=p+3$. Let $\Omega=\{1,\ldots,n\}$ and let $E$ be the Euclidean space with orthonormal basis $e_{ij}=e_{ji}$ indexed by unordered pairs of distinct elements of $\Omega$. Define
+\[
+  (Mw)_i=\sum_{j\ne i} w_{ij},\qquad W=\ker(M:E\longrightarrow\R^n).
+\]
+The matrix $MM^{\mathsf T}=(n-2)I+J$, with $J$ the all-ones matrix, is invertible. Thus $W$ has dimension $\binom n2-n=n(n-3)/2$. Write $\pi$ for orthogonal projection onto $W$. For each four-element subset $S$ of $\Omega$ put
+\[
+  c_S=\sum_{\{i,j\}\subset S} e_{ij},\qquad v_S=\pi c_S,\qquad
+  P_n=\operatorname{conv}\{v_S: |S|=4\}.
+\]
+\begin{theorem}\label{th:main}
+The polytope $P_n$ is full-dimensional in $W$ and homogeneous, with $\binom n4$ vertices. Every vertex-transitive subgroup of its isometry group acts irreducibly on $W$, yet $P_n$ fails to be almost perfect.
+\end{theorem}
+The argument compares two actions of the same finite group. Inner products recover an intersection relation on the four-sets. The resulting constraints on subgroups determine the orbits on ordered pairs of two-sets. This use of orbit structure requires no field automorphisms.
+
+For $p=7$ the dimension is $35$, so the space of quadratic forms has dimension $630$. Evaluation at $210$ vertices must have a nonzero kernel. Section~4 gives one explicit form in the kernel for every member of the family.
+
+\newpage
+\section{Recovering the symmetry group}
+For $t=|S\cap T|$, the identities $Mc_S=3\mathbf 1_S$ and
+\[
+ \pi=I-M^{\mathsf T}(MM^{\mathsf T})^{-1}M,\qquad
+ (MM^{\mathsf T})^{-1}=\frac1{n-2}\left(I-\frac{J}{2(n-1)}\right)
+\]
+give
+\begin{equation}\label{gram}
+ \langle v_S,v_T\rangle=g(t)
+ =\binom t2-\frac{9t}{n-2}+\frac{72}{(n-1)(n-2)}.
+\end{equation}
+The successive differences $g(t+1)-g(t)=t-9/(n-2)$ increase strictly. Since $g(4)-g(0)=6-36/(n-2)>0$, the unique maximum occurs at $4$. Hence all $v_S$ are distinct and exposed by their own inner products. They have the same positive squared norm $g(4)$ and average zero, since $\sum_S c_S$ is a constant vector in the image of $M^{\mathsf T}$.
+
+To see that they span $W$, suppose $w\in W$ is perpendicular to every $v_S$. Then $\sum_{\{i,j\}\subset S}w_{ij}=0$ for each $S$. Comparing two four-sets with a common triple $T$ gives
+\[
+ \sum_{k\in T}(w_{ik}-w_{jk})=0\qquad(i,j\notin T).
+\]
+For fixed $i\ne j$, exchanging one member of $T$ shows that $w_{ik}-w_{jk}$ is constant over all $k\ne i,j$. The triple sum makes this constant zero. Thus all entries of $w$ are equal and the row sums force $w=0$. Since the barycenter is zero, the affine hull is $W$.
+
+Permutations of $\Omega$ commute with projection in the induced action on $E$, so the group $\Sym_n$ acts transitively on the vertices. Conversely, any isometry preserving $P_n$ fixes zero and therefore preserves \eqref{gram}. The value $g(3)$ distinguishes intersection size three. Indeed,
+\[
+ g(3)-g(2)=2-\frac9{n-2},\quad
+ g(3)-g(1)=3-\frac{18}{n-2},\quad
+ g(3)-g(0)=3-\frac{27}{n-2}.
+\]
+The first two are positive and the last vanishes only at $n=11$, impossible since $p$ is prime.
+
+It follows that each isometry acts by an automorphism of the Johnson graph $J(n,4)$ on four-sets meeting in three points. Its automorphism group is $\Sym_n$ by \cite{RD}. We recall the argument. In $J(n,k)$, $2\le k\le4$, adjacent sets are $U\cup\{i\}$ and $U\cup\{j\}$ with $|U|=k-1$. Any common neighbor either contains $U$ or lies in $U\cup\{i,j\}$. A member of the first type outside this union cannot be adjacent to one missing an element of $U$. Thus the largest cliques are precisely the stars consisting of all sets containing a fixed $(k-1)$-set, since $n-k+1>k+1$. Two distinct stars intersect exactly when their labels are adjacent in $J(n,k-1)$. The induced action on stars determines the action on vertices, each vertex being determined by the stars containing it. Descending to singletons proves the claim. Since our vertices span $W$, the full isometry group is exactly the induced $\Sym_n$.
+
+\newpage
+\section{Every transitive subgroup acts irreducibly}
+Let $H\le\Sym_n$ be transitive on the four-sets. Its order is divisible by $\binom{p+3}4$, hence by $p$. Cauchy's theorem gives an element of order $p$, necessarily a single $p$-cycle since $n<2p$. Its three fixed points form the unique invariant triple $T_0$.
+
+For any $H$-orbit $\mathcal O$ of triples, every four-set contains the same number $a$ of members of $\mathcal O$. Counting inclusions gives
+\[
+ 1\le a\le4,\qquad
+ (n-3)|\mathcal O|=a\binom n4,\qquad 4|\mathcal O|=a\binom n3.
+\]
+Since $\binom{p+3}3\equiv1\pmod p$, the orbit size is prime to $p$. The $p$-cycle must fix a member of $\mathcal O$, so $T_0$ belongs to every orbit. There is just one orbit.
+
+Conjugating the cycle now gives, for each triple, a cycle transitive on its complement and fixing it pointwise. Thus the pointwise stabilizer of any set of at most three points is transitive on the remaining points. Indeed, extend the fixed set to a triple avoiding any two points one wishes to match. Matching successive entries of ordered quadruples proves that $H$ is four-transitive.
+
+Consequently the ordered pairs of basis labels in $E$ have just three $H$-orbits, distinguished by intersection size $0,1,2$. A matrix commutes with $H$ exactly when its entries are constant on these orbits, so the space of commuting matrices has dimension three. There are already three nonzero orthogonal invariant summands
+\[
+ E=\R\mathbf 1_E\ \oplus\ M^{\mathsf T}(\mathbf 1_{\Omega}^{\perp})\ \oplus\ W .
+\]
+Their orthogonal projections commute with $H$ and are linearly independent. Splitting $W$ into two nonzero invariant summands would yield four such projections, a contradiction.
+
+\section{A centered ellipsoid through all the vertices}
+Use the four ordered pairs $A=(1,2)$, $B=(3,4)$, $C=(5,6)$, $D=(7,8)$. For distinct pairs $X=(i,j)$ and $Y=(k,l)$ from this list put
+\[
+ h_{XY}=e_{ik}-e_{il}-e_{jk}+e_{jl},\qquad L_{XY}(w)=\langle h_{XY},w\rangle .
+\]
+The row sums of $h_{XY}$ vanish, so $L_{XY}(v_S)=L_{XY}(c_S)=(s_i-s_j)(s_k-s_l)$ for $s=\mathbf 1_S$. Hence the quadratic form
+\[
+ Q=L_{AB}L_{CD}-L_{AC}L_{BD}
+\]
+vanishes at every vertex. It takes the value $16$ at $h_{AB}+h_{CD}\in W$. The four vectors occurring in $Q$ are orthogonal with norm two, so $|Q(w)|\le 2\|w\|^2$ by $2|xy|\le x^2+y^2$. Thus $\|w\|^2+Q(w)/4=g(4)$ is a nonspherical centered ellipsoid through the vertices, proving Theorem~\ref{th:main}.
+
+\note
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{BN} V. N. Berestovski\u{\i} and Yu. G. Nikonorov.
+Perfect and almost perfect homogeneous polytopes.
+\emph{J. Math. Sci.} \textbf{271} (2023), 762--777.
+\doi{10.1007/s10958-023-06765-8}. \arx{2304.12211}.
+\bibitem{RD} M. Ramras and E. Donovan. The automorphism group of a Johnson graph.
+\emph{SIAM J. Discrete Math.} \textbf{25} (2011), 267--270. \doi{10.1137/090765596}.
+\end{thebibliography}
+\endgroup
+\end{document}
